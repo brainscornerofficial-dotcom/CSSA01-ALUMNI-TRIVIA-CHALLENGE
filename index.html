@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSSA01 ALUMNI TRIVIA CHALLENGE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'brand-dark-green': '#1A472A',
+              'brand-light-green': '#6ECB63',
+              'brand-bg': '#F0FFF4',
+              'brand-gray': '#6C757D',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'slide-in': 'slideIn 0.5s ease-in-out forwards',
+              'slide-in-item': 'slideInItem 0.5s ease-out forwards',
+              'progress': 'progress 1s linear',
+              'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+              'fall': 'fall 4s ease-out forwards',
+              'shake': 'shake 0.5s ease-in-out',
+              'pulse-correct': 'pulseCorrect 1s ease-in-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+              slideIn: {
+                '0%': { transform: 'translateY(20px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 },
+              },
+              slideInItem: {
+                '0%': { opacity: 0, transform: 'translateX(-20px)' },
+                '100%': { opacity: 1, transform: 'translateX(0)' },
+              },
+              progress: {
+                'from': { width: '100%' },
+                'to': { width: '0%' },
+              },
+              pulseGlow: {
+                '0%, 100%': {
+                  opacity: 1,
+                  textShadow: '0 0 4px rgba(110, 203, 99, 0.4)',
+                },
+                '50%': {
+                  opacity: 0.9,
+                  textShadow: '0 0 12px rgba(110, 203, 99, 0.9)',
+                },
+              },
+              fall: {
+                '0%': { 
+                  transform: 'translateY(-20vh) rotate(0deg)', 
+                  opacity: 1 
+                },
+                '100%': { 
+                  transform: 'translateY(120vh) rotate(720deg)', 
+                  opacity: 0 
+                },
+              },
+              shake: {
+                '0%, 100%': { transform: 'translateX(0)' },
+                '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-5px)' },
+                '20%, 40%, 60%, 80%': { transform: 'translateX(5px)' },
+              },
+              pulseCorrect: {
+                '0%, 100%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.05)' },
+              },
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="index.css">
+</head>
+  <body class="bg-brand-bg">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
