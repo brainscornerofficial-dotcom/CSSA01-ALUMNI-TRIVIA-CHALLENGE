@@ -1,6 +1,35 @@
 
-import { GoogleGenAI, Type } from "@google/genai";
 import { Question, Difficulty } from '../types';
+
+// Questions for Easy difficulty
+const easyQuestions: Question[] = [
+  {
+    questionText: "When was Command Secondary School, Abakaliki (CSSA) established?",
+    options: ["1980", "1984", "1991", "1976"],
+    correctAnswerIndex: 1,
+  },
+  {
+    questionText: "What is the official motto of CSSA?",
+    options: ["Discipline and Knowledge", "For God and Country", "Knowledge is Power", "The Utmost for the Highest"],
+    correctAnswerIndex: 0,
+  },
+  {
+    questionText: "What is the name of the large field used for parades and sports in CSSA?",
+    options: ["The Arena", "Liberation Field", "Unity Square", "Parade Ground"],
+    correctAnswerIndex: 3,
+  },
+  {
+    questionText: "In which Nigerian state is CSSA located?",
+    options: ["Enugu", "Anambra", "Ebonyi", "Benue"],
+    correctAnswerIndex: 2,
+  },
+  {
+    questionText: "The student dormitories in CSSA are referred to as what?",
+    options: ["Halls", "Houses", "Hostels", "Dorms"],
+    correctAnswerIndex: 2,
+  },
+];
+
 
 // Questions about alumni/students for Medium difficulty
 const mediumQuestions: Question[] = [
@@ -17,6 +46,21 @@ const mediumQuestions: Question[] = [
   {
     questionText: "Who's nickname is SHY back in CSSA.",
     options: ["Jane Nwosuagwu", "Blessing Onwurah", "Aisha Yekini", "Jane Obasi"],
+    correctAnswerIndex: 2,
+  },
+  {
+    questionText: 'What does "Oza swor" mean in CSSA parlance?',
+    options: ["Slap him", "Run away", "Hug him", "Fight him"],
+    correctAnswerIndex: 1,
+  },
+  {
+    questionText: "What does 'Maliza' mean in CSSA parlance?",
+    options: ["Someone with nice fragrance", "Someone with bad fragrance", "Somebody with many friends", "Somebody with long legs"],
+    correctAnswerIndex: 1,
+  },
+  {
+    questionText: 'The nickname "Kakaki" is to Micheal Bromi, as "Naked Wire" is to?',
+    options: ["Iniabasi Udoh", "Ojima Jisu", "Lucky Eyong", "Kasim Hamza"],
     correctAnswerIndex: 2,
   },
 ];
@@ -48,76 +92,28 @@ const hardQuestions: Question[] = [
     options: ["Dinning Hall Prefect", "Sports Prefect", "Labour Prefect", "House Captain"],
     correctAnswerIndex: 3,
   },
+  {
+    questionText: "Whose nickname is Timex?",
+    options: ["Onu Chikodili", "Imeh Emmanuel", "Kingsley Anamasonye", "Ibrahim Tefa"],
+    correctAnswerIndex: 1,
+  },
+  {
+    questionText: "Who amongst these is a Matron in the Girls Hostel.",
+    options: ["Aunty Obu", "Aunty Franca", "Mrs Ugwu", "Alowere"],
+    correctAnswerIndex: 3,
+  },
 ];
 
 
-const triviaSchema = {
-  type: Type.OBJECT,
-  properties: {
-    questions: {
-      type: Type.ARRAY,
-      description: 'A list of 5 trivia questions.',
-      items: {
-        type: Type.OBJECT,
-        properties: {
-          questionText: {
-            type: Type.STRING,
-            description: 'The text of the trivia question.',
-          },
-          options: {
-            type: Type.ARRAY,
-            description: 'An array of four possible answers.',
-            items: {
-              type: Type.STRING,
-            },
-          },
-          correctAnswerIndex: {
-            type: Type.INTEGER,
-            description: 'The 0-based index of the correct answer in the options array.',
-          },
-        },
-        required: ['questionText', 'options', 'correctAnswerIndex'],
-      },
-    },
-  },
-  required: ['questions'],
-};
-
-
 /**
- * Generates trivia questions based on difficulty.
- * - Easy: Fetches questions about CSSA Abakaliki from the Gemini API.
- * - Medium: Returns a hardcoded list of questions about students.
- * - Hard: Returns a hardcoded list of questions about teachers/staff.
+ * Retrieves a predefined set of trivia questions based on difficulty.
  * @param difficulty - The chosen difficulty level.
  * @returns A promise that resolves to an array of Question objects.
  */
 export const generateTriviaQuestions = async (difficulty: Difficulty): Promise<Question[]> => {
   switch (difficulty) {
     case Difficulty.EASY:
-      try {
-        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-        const response = await ai.models.generateContent({
-          model: "gemini-2.5-flash",
-          contents: "Generate 5 easy multiple-choice trivia questions about Command Secondary School, Abakaliki, Ebonyi State, Nigeria. Important: The school was established in 1984. The questions should be suitable for alumni and cover general knowledge about the school. Provide four options for each question, and identify the correct answer's index.",
-          config: {
-            responseMimeType: "application/json",
-            responseSchema: triviaSchema,
-          },
-        });
-        
-        const jsonText = response.text.trim();
-        const parsed = JSON.parse(jsonText);
-        
-        if (!parsed.questions || parsed.questions.length === 0) {
-          throw new Error("AI returned no questions.");
-        }
-        
-        return parsed.questions;
-      } catch (error) {
-        console.error("Error generating trivia questions from Gemini API:", error);
-        throw new Error("Could not generate questions. The AI might be busy. Please try again later.");
-      }
+      return Promise.resolve(easyQuestions);
     case Difficulty.MEDIUM:
       return Promise.resolve(mediumQuestions);
     case Difficulty.HARD:

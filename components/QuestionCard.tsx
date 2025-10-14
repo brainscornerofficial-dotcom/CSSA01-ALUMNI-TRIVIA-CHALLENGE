@@ -19,6 +19,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, onAnswer, questio
   // FIX: Changed NodeJS.Timeout to number for browser compatibility.
   const timerRef = useRef<number | null>(null);
   
+  // Use the custom useSound hook to prepare the sound effects for playback.
   const playCorrectSound = useSound(CORRECT_SOUND);
   const playIncorrectSound = useSound(INCORRECT_SOUND);
 
@@ -43,6 +44,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, onAnswer, questio
     setSelectedAnswer(index);
     const isCorrect = index === question.correctAnswerIndex;
     
+    // Play the corresponding sound based on the answer's correctness.
     if (isCorrect) {
       playCorrectSound();
     } else {
@@ -56,6 +58,7 @@ const QuestionCard: React.FC<QuestionCardProps> = ({ question, onAnswer, questio
     if (timeLeft <= 0) {
       if (timerRef.current) clearInterval(timerRef.current);
       if (selectedAnswer === null) {
+        // If time runs out, treat it as an incorrect answer and play the sound.
         handleSelectAnswer(null);
       }
     }
